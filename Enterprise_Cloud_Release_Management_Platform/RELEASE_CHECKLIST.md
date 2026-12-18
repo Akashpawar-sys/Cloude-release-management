@@ -1,0 +1,11 @@
+# Release checklist
+- [ ] Change request approved; release window and stakeholders confirmed
+- [ ] Pull request reviewed and merged
+- [ ] CI tests passed; image tag and commit recorded
+- [ ] Vulnerability scan reviewed; release notes prepared
+- [ ] Previous known-good image available
+- [ ] Authorized release manager approved
+- [ ] EC2 connectivity and deployment target confirmed
+- [ ] Deployment completed; health check and smoke tests passed
+- [ ] Logs and monitoring reviewed
+- [ ] Change record updated; stakeholders notified

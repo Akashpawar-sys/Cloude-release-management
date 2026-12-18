@@ -1,0 +1,12 @@
+# Security checklist
+- Keep `.env`, PATs, SSH keys and AWS credentials out of Git.
+- Store credentials in Jenkins Credentials / approved secret manager; rotate and revoke exposed tokens.
+- Restrict SSH to trusted source IPs or use Systems Manager Session Manager.
+- Never expose Docker API, Prometheus, Grafana or app port publicly; use VPN/SSH tunnel.
+- Use least-privilege IAM roles; no static AWS keys on EC2.
+- Enable EBS encryption, CloudTrail and patch management.
+- Protect `main` with pull-request review and required CI checks.
+- Require authorized release approval and record approver, image tag, change ID and outcome.
+- Use immutable image tags, image scanning, SBOM and signing for stronger supply-chain assurance.
+- Container runs non-root, read-only root FS, drops capabilities and enables no-new-privileges.
+- Add TLS reverse proxy, resource limits, log rotation, backups and alert routing before production.

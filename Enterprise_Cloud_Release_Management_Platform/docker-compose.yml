@@ -1,0 +1,41 @@
+services:
+  app:
+    image: ${APP_IMAGE:?Set APP_IMAGE}
+    container_name: ecrmp-app
+    restart: unless-stopped
+    environment:
+      APP_VERSION: ${APP_VERSION:-unknown}
+      APP_ENV: ${APP_ENV:-production}
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    container_name: ecrmp-prometheus
+    restart: unless-stopped
+    profiles: ["monitoring"]
+    ports: ["127.0.0.1:9090:9090"]
+    volumes: ["./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro","prometheus-data:/prometheus"]
+    command: ["--config.file=/etc/prometheus/prometheus.yml","--storage.tsdb.path=/prometheus"]
+  grafana:
+    image: grafana/grafana:11.4.0
+    container_name: ecrmp-grafana
+    restart: unless-stopped
+    profiles: ["monitoring"]
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes: ["grafana-data:/var/lib/grafana","./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro"]
+volumes:
+  prometheus-data:
+  grafana-data:
